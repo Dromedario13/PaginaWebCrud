@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
+<title>StockFlow — Inventario Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg: #f4f2ef;
+    --surface: #ffffff;
+    --surface-2: #fefaf5;
+    --border: #e9e0d8;
+    --accent: #d32f2f;
+    --accent-dark: #b71c1c;
+    --accent-soft: #ffebee;
+    --text: #1e1a17;
+    --text-light: #7b6e66;
+    --success: #2e7d64;
+    --warning: #e67e22;
+    --danger: #c62828;
+    --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08);
+    --radius-lg: 28px;
+    --radius-md: 20px;
+    --radius-sm: 14px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* LOGIN PAGE MODERN */
+  #login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fff4ed 0%, #f0e7e0 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #login-page::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(211,47,47,0.08) 0%, rgba(211,47,47,0) 70%);
+    top: -200px;
+    right: -150px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  #login-page::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(211,47,47,0.05) 0%, rgba(211,47,47,0) 70%);
+    bottom: -150px;
+    left: -100px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .login-box {
+    width: 460px;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(0px);
+    border-radius: var(--radius-lg);
+    padding: 48px 44px;
+    box-shadow: var(--shadow-md), 0 0 0 1px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(233,224,216,0.6);
+    z-index: 2;
+  }
+
+  .login-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .login-sub {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 42px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+  }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .field-group {
+    margin-bottom: 28px;
+  }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 15px;
+    font-family: 'Inter', monospace;
+    transition: all 0.2s;
+    outline: none;
+    color: var(--text);
+  }
+
+  input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(211,47,47,0.12);
+  }
+
+  .btn-login {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(211,47,47,0.3);
+  }
+
+  .btn-login:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(211,47,47,0.4);
+  }
+
+  .login-error {
+    background: #ffefef;
+    border-left: 4px solid var(--danger);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--danger);
+    margin-top: 20px;
+    display: none;
+    font-weight: 500;
+  }
+
+  .hint-box {
+    margin-top: 32px;
+    background: #fef6e8;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-size: 12px;
+    color: #8a6a4b;
+    border: 1px solid #ffe1c6;
+    text-align: center;
+  }
+
+  /* DASHBOARD */
+  #dashboard-page {
+    display: none;
+    background: var(--bg);
+  }
+
+  .topbar {
+    background: var(--surface);
+    backdrop-filter: blur(0px);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 32px;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  }
+
+  .topbar-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    background: linear-gradient(145deg, #d32f2f, #b71c1c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .user-tag {
+    font-size: 13px;
+    font-weight: 500;
+    background: #f4efea;
+    padding: 8px 16px;
+    border-radius: 40px;
+    color: var(--text-light);
+  }
+
+  .user-tag span {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .btn-logout {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.2s;
+    cursor: pointer;
+    color: var(--text-light);
+  }
+
+  .btn-logout:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: #fff5f5;
+  }
+
+  .main {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+
+  .page-header {
+    margin-bottom: 40px;
+  }
+
+  .page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #1e1a17;
+  }
+
+  .page-title small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 0.6px;
+    display: block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .stat-value {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .table-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    font-size: 18px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .btn-add {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .btn-add i {
+    font-size: 14px;
+  }
+
+  .btn-add:hover {
+    background: var(--accent-dark);
+    transform: scale(1.02);
+    box-shadow: 0 6px 14px rgba(211,47,47,0.25);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    text-align: left;
+    padding: 18px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    background: #fbf9f6;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #efe8e2;
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover {
+    background: #fefaf5;
+  }
+
+  tbody td {
+    padding: 18px 24px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f0eef4;
+    color: #4a3a6e;
+  }
+
+  .badge-electro { background: #e9e6ff; color: #3c2b7c; }
+  .badge-ropa { background: #ffe6e5; color: #b33a2e; }
+  .badge-alim { background: #e3f5e9; color: #2a6b47; }
+  .badge-hogar { background: #e1f0fa; color: #1e5f7a; }
+  .badge-otro { background: #eee9e5; color: #7f6b5e; }
+
+  .action-btn {
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    margin: 0 4px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', monospace;
+  }
+
+  .action-btn.edit {
+    background: #f1f1f1;
+    color: #b33a2e;
+  }
+
+  .action-btn.edit:hover {
+    background: #ffdedb;
+    color: var(--accent-dark);
+  }
+
+  .action-btn.delete {
+    background: #fef2f2;
+    color: var(--danger);
+  }
+
+  .action-btn.delete:hover {
+    background: #ffe0e0;
+    color: #a51c1c;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 58px;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  /* MODAL ENHANCED */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--surface);
+    width: 500px;
+    border-radius: 36px;
+    padding: 36px 40px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    animation: floatUp 0.25s ease-out;
+  }
+
+  @keyframes floatUp {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .modal-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .modal-field {
+    margin-bottom: 20px;
+  }
+
+  .modal-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .modal-field input,
+  .modal-field select {
+    width: 100%;
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+
+  .modal-field input:focus,
+  .modal-field select:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(211,47,47,0.15);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .btn-save {
+    flex: 1;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-save:hover {
+    background: var(--accent-dark);
+  }
+
+  .btn-cancel {
+    flex: 1;
+    background: #f3f0ed;
+    border: none;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-cancel:hover {
+    background: #e4dfda;
+  }
+
+  .modal-error {
+    background: #fff0f0;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 12px;
+    color: var(--danger);
+    margin-bottom: 20px;
+    display: none;
+    font-weight: 500;
+  }
+
+  /* Confirm */
+  #confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+  }
+
+  #confirm-overlay.open {
+    display: flex;
+  }
+
+  .confirm-box {
+    background: white;
+    border-radius: 32px;
+    width: 380px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+
+  .confirm-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+  }
+
+  .confirm-title {
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .confirm-msg {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-confirm-del {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 40px;
+    font-weight: 700;
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .btn-confirm-cancel {
+    background: #e9e4df;
+    border: none;
+    border-radius: 40px;
+    font-weight: 600;
+    flex: 1;
+    cursor: pointer;
+  }
+
+  /* Toast Elegante */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: #1f2a2e;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 60px;
+    font-weight: 500;
+    font-size: 14px;
+    z-index: 400;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.25s;
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    background: rgba(0,0,0,0.85);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .toast.error {
+    background: var(--danger);
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-page">
+  <div class="login-box">
+    <div class="login-logo">StockFlow</div>
+    <div class="login-sub">Control inteligente · trazabilidad real</div>
+    <div class="field-group">
+      <label class="field-label">USUARIO</label>
+      <input type="text" id="login-user" placeholder="admin" autocomplete="off">
+    </div>
+    <div class="field-group">
+      <label class="field-label">CONTRASEÑA</label>
+      <input type="password" id="login-pass" placeholder="••••••••">
+    </div>
+    <button class="btn-login" id="btn-login">→ Iniciar sesión</button>
+    <div class="login-error" id="login-error">✕ Acceso denegado. Verifica tus credenciales.</div>
+    <div class="hint-box">
+      🔐 Demo: <strong>admin</strong> / <strong>admin123</strong>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard-page">
+  <div class="topbar">
+    <div class="topbar-logo">StockFlow</div>
+    <div class="topbar-right">
+      <div class="user-tag"><i class="fas fa-user-shield"></i> <span id="current-user">admin</span></div>
+      <button class="btn-logout" id="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="page-header">
+      <div class="page-title">
+        <small>PANEL DE CONTROL</small>
+        Gestión de inventario
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-label"><i class="fas fa-boxes"></i> TOTAL PRODUCTOS</div><div class="stat-value" id="stat-total">0</div></div>
+      <div class="stat-card"><div class="stat-label"><i class="fas fa-tags"></i> CATEGORÍAS</div><div class="stat-value" id="stat-cats">0</div></div>
+      <div class="stat-card"><div class="stat-label"><i class="fas fa-cubes"></i> UNIDADES STOCK</div><div class="stat-value" id="stat-units">0</div></div>
+    </div>
+    <div class="table-card">
+      <div class="table-toolbar">
+        <div class="toolbar-title"><i class="fas fa-clipboard-list"></i> Inventario activo</div>
+        <button class="btn-add" id="btn-add-product"><i class="fas fa-plus-circle"></i> Nuevo producto</button>
+      </div>
+      <table id="products-table">
+        <thead><tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Precio (RD$)</th><th>Stock</th><th>Acciones</th></tr></thead>
+        <tbody id="table-body"><tr><td colspan="6" class="empty-state"><i class="fas fa-archive"></i> No hay productos, comienza agregando uno →</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">➕ Agregar producto</div>
+    <div class="modal-error" id="modal-error"></div>
+    <div class="modal-field"><label>Nombre del producto</label><input type="text" id="field-nombre" placeholder="Ej: Auriculares Bluetooth"></div>
+    <div class="modal-field"><label>Categoría</label><select id="field-categoria"><option value="">Seleccionar</option><option value="Electrónica">Electrónica</option><option value="Ropa">Ropa</option><option value="Alimentos">Alimentos</option><option value="Hogar">Hogar</option><option value="Otro">Otro</option></select></div>
+    <div class="modal-field"><label>Precio (RD$)</label><input type="text" id="field-precio" placeholder="Ej: 2499.99"></div>
+    <div class="modal-field"><label>Cantidad en stock</label><input type="text" id="field-cantidad" placeholder="Ej: 45"></div>
+    <div class="modal-actions"><button class="btn-cancel" id="btn-modal-cancel">Cancelar</button><button class="btn-save" id="btn-modal-save">Guardar</button></div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div id="confirm-overlay"><div class="confirm-box"><div class="confirm-icon">⚠️</div><div class="confirm-title">Eliminar producto</div><div class="confirm-msg">Esta acción es irreversible. ¿Deseas continuar?</div><div class="confirm-actions"><button class="btn-confirm-cancel" id="btn-confirm-cancel">Cancelar</button><button class="btn-confirm-del" id="btn-confirm-delete">Eliminar</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const USERS = { admin: 'admin123' };
+  let products = [];
+  let nextId = 1;
+  let editingId = null;
+  let deletingId = null;
+
+  // helpers
+  function badgeClass(cat) {
+    const map = { 'Electrónica':'badge-electro','Ropa':'badge-ropa','Alimentos':'badge-alim','Hogar':'badge-hogar','Otro':'badge-otro' };
+    return map[cat] || 'badge-otro';
+  }
+
+  function updateStats() {
+    document.getElementById('stat-total').innerText = products.length;
+    const uniqueCats = new Set(products.map(p => p.categoria)).size;
+    document.getElementById('stat-cats').innerText = uniqueCats;
+    const totalUnits = products.reduce((acc, p) => acc + (parseInt(p.cantidad) || 0), 0);
+    document.getElementById('stat-units').innerText = totalUnits;
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('table-body');
+    if (!products.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><i class="fas fa-database"></i> Sin productos registrados. Presiona "+ Agregar"</td></tr>';
+      updateStats();
+      return;
+    }
+    tbody.innerHTML = products.map(p => `
+      <tr id="row-${p.id}">
+        <td style="font-weight:500; color:var(--text-light);">#${p.id}</td>
+        <td><strong>${escapeHtml(p.nombre)}</strong></td>
+        <td><span class="badge ${badgeClass(p.categoria)}">${p.categoria}</span></td>
+        <td>RD$ ${Number(p.precio).toLocaleString('es-DO', {minimumFractionDigits:2})}</td>
+        <td>${p.cantidad} uds</td>
+        <td>
+          <button class="action-btn edit" data-id="${p.id}" data-action="edit"><i class="fas fa-pen"></i> Editar</button>
+          <button class="action-btn delete" data-id="${p.id}" data-action="delete"><i class="fas fa-trash-alt"></i> Eliminar</button>
+        </td>
+      </tr>
+    `).join('');
+    updateStats();
+
+    // attach dynamic events
+    document.querySelectorAll('.action-btn.edit').forEach(btn => {
+      btn.removeEventListener('click', editHandler);
+      btn.addEventListener('click', editHandler);
+    });
+    document.querySelectorAll('.action-btn.delete').forEach(btn => {
+      btn.removeEventListener('click', deleteHandler);
+      btn.addEventListener('click', deleteHandler);
+    });
+  }
+
+  function editHandler(e) {
+    const btn = e.currentTarget;
+    const id = parseInt(btn.getAttribute('data-id'));
+    openModal(id);
+  }
+  function deleteHandler(e) {
+    const btn = e.currentTarget;
+    const id = parseInt(btn.getAttribute('data-id'));
+    openConfirm(id);
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  function showToast(msg, isError = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.className = 'toast' + (isError ? ' error' : '');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  // LOGIN
+  function doLogin() {
+    const user = document.getElementById('login-user').value.trim();
+    const pass = document.getElementById('login-pass').value.trim();
+    const errDiv = document.getElementById('login-error');
+    if (USERS[user] && USERS[user] === pass) {
+      document.getElementById('current-user').innerText = user;
+      document.getElementById('login-page').style.display = 'none';
+      document.getElementById('dashboard-page').style.display = 'block';
+      errDiv.style.display = 'none';
+      renderTable();
+    } else {
+      errDiv.style.display = 'block';
+    }
+  }
+  document.getElementById('btn-login').addEventListener('click', doLogin);
+  document.getElementById('login-pass').addEventListener('keypress', e => { if(e.key === 'Enter') doLogin(); });
+  function doLogout() {
+    document.getElementById('login-page').style.display = 'flex';
+    document.getElementById('dashboard-page').style.display = 'none';
+    document.getElementById('login-user').value = '';
+    document.getElementById('login-pass').value = '';
+  }
+  document.getElementById('btn-logout').addEventListener('click', doLogout);
+
+  // MODAL
+  function openModal(id = null) {
+    editingId = id;
+    const overlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const errBox = document.getElementById('modal-error');
+    errBox.style.display = 'none';
+    if (id !== null) {
+      const product = products.find(p => p.id === id);
+      if (product) {
+        modalTitle.innerHTML = '✏️ Editar producto';
+        document.getElementById('field-nombre').value = product.nombre;
+        document.getElementById('field-categoria').value = product.categoria;
+        document.getElementById('field-precio').value = product.precio;
+        document.getElementById('field-cantidad').value = product.cantidad;
+      }
+    } else {
+      modalTitle.innerHTML = '➕ Nuevo producto';
+      document.getElementById('field-nombre').value = '';
+      document.getElementById('field-categoria').value = '';
+      document.getElementById('field-precio').value = '';
+      document.getElementById('field-cantidad').value = '';
+    }
+    overlay.classList.add('open');
+  }
+  function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); editingId = null; }
+  document.getElementById('btn-modal-cancel').addEventListener('click', closeModal);
+
+  function saveProduct() {
+    const nombre = document.getElementById('field-nombre').value.trim();
+    const categoria = document.getElementById('field-categoria').value;
+    const precioRaw = document.getElementById('field-precio').value.trim();
+    const cantidadRaw = document.getElementById('field-cantidad').value.trim();
+    const errDiv = document.getElementById('modal-error');
+    if (!nombre || !categoria || !precioRaw || !cantidadRaw) {
+      errDiv.innerText = '❌ Todos los campos son obligatorios.';
+      errDiv.style.display = 'block'; return;
+    }
+    if (nombre.length > 100) { errDiv.innerText = '❌ El nombre no puede superar 100 caracteres.'; errDiv.style.display = 'block'; return; }
+    const precio = parseFloat(precioRaw);
+    if (isNaN(precio) || precio < 0) { errDiv.innerText = '❌ Precio inválido (positivo).'; errDiv.style.display = 'block'; return; }
+    const cantidad = parseInt(cantidadRaw);
+    if (isNaN(cantidad) || cantidad < 0 || !Number.isInteger(cantidad)) { errDiv.innerText = '❌ Cantidad debe ser entero no negativo.'; errDiv.style.display = 'block'; return; }
+
+    if (editingId) {
+      const index = products.findIndex(p => p.id === editingId);
+      products[index] = { ...products[index], nombre, categoria, precio, cantidad };
+      showToast('✅ Producto actualizado correctamente');
+    } else {
+      products.push({ id: nextId++, nombre, categoria, precio, cantidad });
+      showToast('✨ Producto agregado al inventario');
+    }
+    closeModal();
+    renderTable();
+  }
+  document.getElementById('btn-modal-save').addEventListener('click', saveProduct);
+  document.getElementById('btn-add-product').addEventListener('click', () => openModal(null));
+
+  // confirm delete
+  function openConfirm(id) { deletingId = id; document.getElementById('confirm-overlay').classList.add('open'); }
+  function closeConfirm() { deletingId = null; document.getElementById('confirm-overlay').classList.remove('open'); }
+  document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+  function confirmDelete() {
+    if (deletingId) { products = products.filter(p => p.id !== deletingId); renderTable(); showToast('🗑 Producto eliminado permanentemente', false); closeConfirm(); }
+  }
+  document.getElementById('btn-confirm-delete').addEventListener('click', confirmDelete);
+  window.openModal = openModal; window.closeModal = closeModal; window.openConfirm = openConfirm; window.closeConfirm = closeConfirm;
+  // Load sample products for nicer demo
+  if(products.length === 0){
+    products = [
+      { id: nextId++, nombre: 'Monitor 24" LG', categoria: 'Electrónica', precio: 12500, cantidad: 8 },
+      { id: nextId++, nombre: 'Camiseta Essential', categoria: 'Ropa', precio: 890, cantidad: 32 },
+      { id: nextId++, nombre: 'Arroz Premium 5kg', categoria: 'Alimentos', precio: 295, cantidad: 120 },
+      { id: nextId++, nombre: 'Lámpara LED escritorio', categoria: 'Hogar', precio: 1450, cantidad: 15 }
+    ];
+    renderTable();
+  }
+</script>
+</body>
+</html>
